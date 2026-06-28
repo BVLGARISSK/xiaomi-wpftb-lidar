@@ -15,6 +15,11 @@ Click **Refresh** if the Arduino was connected after the selector opened. The
 USB serial speed is 500000 baud. For unattended use, the selector can be
 bypassed with `Xiaomi_WPFTB_visualizer.ps1 -Port COM5`.
 
+If the window reports **no serial data**, upload
+`WindowsVisualizerBridge.ino` again and check LiDAR power, common ground, and
+the DOUT-to-D9 connection. If it reports **packet format mismatch**, verify that
+the bridge USB baud is 500000.
+
 Display conventions:
 
 - 0 degrees is up, 90 right, 180 down, and 270 left.
