@@ -104,11 +104,16 @@ The bridge reads the LiDAR at 115200 baud and forwards validated 36-byte packets
 over USB serial at 500000 baud. The visualizer uses only Windows PowerShell,
 WinForms, and `System.IO.Ports`; it installs nothing and makes no network calls.
 
+A native self-contained .NET 8 WinForms version is also available under
+[`tools/dotnet-visualizer`](tools/dotnet-visualizer). It adds an integrated COM
+selector, background serial reading, connection diagnostics, and PNG export.
+
 ## Documentation
 
 - [Wire protocol](docs/protocol.md)
 - [Reverse-engineering notes](docs/reverse-engineering.md)
 - [Windows visualizer](tools/windows-visualizer/README.md)
+- [.NET Windows visualizer](tools/dotnet-visualizer/README.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Known gaps
