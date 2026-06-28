@@ -71,11 +71,15 @@ Uno 的 `SoftwareSerial` 在 115200 baud 已接近極限；長時間連續使用
 
 視覺化只使用 Windows 內建 PowerShell、WinForms 與 `System.IO.Ports`，不會安裝軟體，也不會連網。
 
+另有 [`tools/dotnet-visualizer`](tools/dotnet-visualizer) 原生 .NET 8
+WinForms 版本，提供整合式 COM 選單、背景序列埠讀取、連線診斷及 PNG 匯出。
+
 ## 文件
 
 - [通訊協定](docs/protocol.md)
 - [逆向過程](docs/reverse-engineering.md)
 - [Windows 視覺化說明](tools/windows-visualizer/README.md)
+- [.NET Windows 視覺化說明](tools/dotnet-visualizer/README.md)
 
 ## 尚未完成
 

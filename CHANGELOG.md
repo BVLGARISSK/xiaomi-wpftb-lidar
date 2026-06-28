@@ -5,6 +5,8 @@
 - Added a refreshable COM-port drop-down to the Windows visualizer launcher.
 - Added visible no-data and packet-format diagnostics to avoid an apparently
   frozen empty plot.
+- Added a self-contained .NET 8 WinForms visualizer with background serial
+  processing, COM selection, connection diagnostics, and PNG export.
 
 ## 0.1.0 — 2026-06-28
 
