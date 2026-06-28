@@ -98,7 +98,7 @@ board with a spare hardware UART is preferable for continuous acquisition.
 1. Upload `examples/WindowsVisualizerBridge/WindowsVisualizerBridge.ino`.
 2. Close Arduino Serial Monitor so it releases the COM port.
 3. Double-click `tools/windows-visualizer/Start_LiDAR_Visualizer.bat`.
-4. If the Uno is not `COM3`, edit the port in the BAT file.
+4. Select the Arduino COM port from the drop-down list and click **Connect**.
 
 The bridge reads the LiDAR at 115200 baud and forwards validated 36-byte packets
 over USB serial at 500000 baud. The visualizer uses only Windows PowerShell,

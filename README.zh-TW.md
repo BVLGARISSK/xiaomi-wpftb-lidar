@@ -67,7 +67,7 @@ Uno 的 `SoftwareSerial` 在 115200 baud 已接近極限；長時間連續使用
 1. 上傳 `examples/WindowsVisualizerBridge/WindowsVisualizerBridge.ino`。
 2. 關閉 Arduino Serial Monitor，避免占用 COM 埠。
 3. 雙擊 `tools/windows-visualizer/Start_LiDAR_Visualizer.bat`。
-4. 若 UNO 不是 COM3，請修改 BAT 裡的埠號。
+4. 從下拉式選單選擇 Arduino 的 COM 埠，再按 **Connect**。
 
 視覺化只使用 Windows 內建 PowerShell、WinForms 與 `System.IO.Ports`，不會安裝軟體，也不會連網。
 
