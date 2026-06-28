@@ -1,0 +1,12 @@
+*.hex
+*.elf
+*.bin
+*.map
+*.eep
+*.o
+*.obj
+*.d
+.vscode/
+.idea/
+build/
+cmake-build-*/

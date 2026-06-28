@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 — 2026-06-28
+
+- Initial public release.
+- Added Arduino Stream-based parser library.
+- Added Uno SoftwareSerial and hardware UART examples.
+- Documented the 115200-baud, 36-byte, eight-sample packet format.
+- Added a binary bridge and Windows live polar visualizer.
+- Added hardware-tested protocol and reverse-engineering notes.

@@ -1,0 +1,11 @@
+XiaomiWPFTBLidar	KEYWORD1
+XiaomiWPFTBFrame	KEYWORD1
+XiaomiWPFTBSample	KEYWORD1
+update	KEYWORD2
+readFrame	KEYWORD2
+packetCount	KEYWORD2
+rejectedCount	KEYWORD2
+distanceMm	LITERAL1
+angleDeg	LITERAL1
+quality	LITERAL1
+flags	LITERAL1
