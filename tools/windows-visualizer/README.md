@@ -8,10 +8,12 @@ example. It uses Windows PowerShell, WinForms, and `System.IO.Ports` only.
 1. Upload `examples/WindowsVisualizerBridge/WindowsVisualizerBridge.ino`.
 2. Close Arduino Serial Monitor.
 3. Double-click `Start_LiDAR_Visualizer.bat`.
-4. Close the plot window to stop.
+4. Choose the Arduino COM port from the drop-down list and click **Connect**.
+5. Close the plot window to stop.
 
-The default port is COM3 and the USB serial speed is 500000 baud. Edit the BAT
-file if Windows assigned a different port.
+Click **Refresh** if the Arduino was connected after the selector opened. The
+USB serial speed is 500000 baud. For unattended use, the selector can be
+bypassed with `Xiaomi_WPFTB_visualizer.ps1 -Port COM5`.
 
 Display conventions:
 

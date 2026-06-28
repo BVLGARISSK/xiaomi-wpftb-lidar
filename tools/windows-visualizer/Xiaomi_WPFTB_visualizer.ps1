@@ -1,5 +1,5 @@
 param(
-    [string]$Port = "COM3",
+    [string]$Port = "",
     [int]$Baud = 500000,
     [int]$MaxRangeMm = 4000,
     [string]$SnapshotPath = "",
@@ -25,6 +25,93 @@ $script:PacketCount = 0L
 $script:RejectedCount = 0L
 $script:RateRaw = 0
 $script:StartedAt = [DateTime]::UtcNow
+
+function Get-AvailablePorts {
+    return @([System.IO.Ports.SerialPort]::GetPortNames() | Sort-Object)
+}
+
+function Select-LidarPort {
+    $dialog = [System.Windows.Forms.Form]::new()
+    $dialog.Text = "Select Arduino COM port"
+    $dialog.ClientSize = [System.Drawing.Size]::new(420, 175)
+    $dialog.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedDialog
+    $dialog.MaximizeBox = $false
+    $dialog.MinimizeBox = $false
+    $dialog.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
+
+    $label = [System.Windows.Forms.Label]::new()
+    $label.Text = "Arduino USB serial port:"
+    $label.AutoSize = $true
+    $label.Location = [System.Drawing.Point]::new(20, 20)
+    $dialog.Controls.Add($label)
+
+    $portList = [System.Windows.Forms.ComboBox]::new()
+    $portList.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
+    $portList.Location = [System.Drawing.Point]::new(20, 48)
+    $portList.Size = [System.Drawing.Size]::new(275, 28)
+    $dialog.Controls.Add($portList)
+
+    $refreshButton = [System.Windows.Forms.Button]::new()
+    $refreshButton.Text = "Refresh"
+    $refreshButton.Location = [System.Drawing.Point]::new(305, 47)
+    $refreshButton.Size = [System.Drawing.Size]::new(95, 29)
+    $dialog.Controls.Add($refreshButton)
+
+    $statusLabel = [System.Windows.Forms.Label]::new()
+    $statusLabel.AutoSize = $true
+    $statusLabel.ForeColor = [System.Drawing.Color]::DimGray
+    $statusLabel.Location = [System.Drawing.Point]::new(20, 86)
+    $dialog.Controls.Add($statusLabel)
+
+    $connectButton = [System.Windows.Forms.Button]::new()
+    $connectButton.Text = "Connect"
+    $connectButton.DialogResult = [System.Windows.Forms.DialogResult]::OK
+    $connectButton.Location = [System.Drawing.Point]::new(205, 125)
+    $connectButton.Size = [System.Drawing.Size]::new(95, 30)
+    $dialog.Controls.Add($connectButton)
+
+    $cancelButton = [System.Windows.Forms.Button]::new()
+    $cancelButton.Text = "Cancel"
+    $cancelButton.DialogResult = [System.Windows.Forms.DialogResult]::Cancel
+    $cancelButton.Location = [System.Drawing.Point]::new(305, 125)
+    $cancelButton.Size = [System.Drawing.Size]::new(95, 30)
+    $dialog.Controls.Add($cancelButton)
+
+    $reloadPorts = {
+        $previousSelection = [string]$portList.SelectedItem
+        $portList.Items.Clear()
+        foreach ($portName in (Get-AvailablePorts)) {
+            [void]$portList.Items.Add($portName)
+        }
+
+        if ($previousSelection -and $portList.Items.Contains($previousSelection)) {
+            $portList.SelectedItem = $previousSelection
+        } elseif ($portList.Items.Count -gt 0) {
+            $portList.SelectedIndex = 0
+        }
+
+        $connectButton.Enabled = ($portList.SelectedIndex -ge 0)
+        if ($portList.Items.Count -eq 0) {
+            $statusLabel.Text = "No COM ports found. Connect the Arduino, then click Refresh."
+        } else {
+            $statusLabel.Text = "$($portList.Items.Count) COM port(s) found."
+        }
+    }
+
+    $refreshButton.Add_Click({ & $reloadPorts })
+    $portList.Add_SelectedIndexChanged({
+        $connectButton.Enabled = ($portList.SelectedIndex -ge 0)
+    })
+    $dialog.AcceptButton = $connectButton
+    $dialog.CancelButton = $cancelButton
+
+    & $reloadPorts
+    $result = $dialog.ShowDialog()
+    if ($result -eq [System.Windows.Forms.DialogResult]::OK) {
+        return [string]$portList.SelectedItem
+    }
+    return $null
+}
 
 function Open-LidarPort {
     $portObject = [System.IO.Ports.SerialPort]::new(
@@ -230,14 +317,24 @@ function Draw-Radar([System.Drawing.Graphics]$graphics, [System.Drawing.Rectangl
     }
 }
 
-try {
-    $serial = Open-LidarPort
-} catch {
-    [System.Windows.Forms.MessageBox]::Show(
-        "Cannot open $Port. Close Arduino Serial Monitor and try again.`n`n$($_.Exception.Message)",
-        "LiDAR visualizer"
-    ) | Out-Null
-    exit 1
+$interactivePortSelection = [string]::IsNullOrWhiteSpace($Port)
+while ($true) {
+    if ($interactivePortSelection) {
+        $Port = Select-LidarPort
+        if ([string]::IsNullOrWhiteSpace($Port)) { exit 0 }
+    }
+
+    try {
+        $serial = Open-LidarPort
+        break
+    } catch {
+        [System.Windows.Forms.MessageBox]::Show(
+            "Cannot open $Port. Close Arduino Serial Monitor and try again.`n`n$($_.Exception.Message)",
+            "LiDAR visualizer"
+        ) | Out-Null
+        if (-not $interactivePortSelection) { exit 1 }
+        $Port = ""
+    }
 }
 
 if ($SnapshotPath) {

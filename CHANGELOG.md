@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a refreshable COM-port drop-down to the Windows visualizer launcher.
+
 ## 0.1.0 — 2026-06-28
 
 - Initial public release.
